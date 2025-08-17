@@ -1,216 +1,188 @@
-/* Global Styles */
 :root {
-    --background-color: #f5f5dc; /* beige */
-    --text-color: #333333; /* dark gray */
-    --primary-color: #2c3e50; /* dark blue */
-    --secondary-color: #d3d3d3; /* light gray */
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --border-color: #dee2e6;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-family);
     line-height: 1.6;
     background-color: var(--background-color);
     color: var(--text-color);
-}
-
-/* Header Styling */
-header {
-    background-color: var(--primary-color);
-    color: #fff; /* Light text color for contrast with dark blue */
-    padding: 1.5rem 0;
-    text-align: center;
-}
-
-header h1 {
     margin: 0;
-}
-
-/* Navigation Styling */
-nav {
-    background-color: var(--secondary-color);
-    padding: 0.5rem 0;
-}
-
-nav ul {
-    list-style: none;
-    text-align: center;
-}
-
-nav ul li {
-    display: inline-block;
-    margin-right: 25px;
-}
-
-nav ul li:last-child {
-    margin-right: 0;
-}
-
-nav a {
-    color: var(--text-color);
-    text-decoration: none;
-    font-size: 1.1rem;
-}
-
-nav a:hover {
-    color: var(--primary-color);
-    text-decoration: underline;
-}
-
-/* Main Content Styling */
-main {
     padding: 20px;
 }
 
-main section {
-    background-color: #fff; /* White background for content sections */
-    margin-bottom: 20px;
-    padding: 25px;
-    border-radius: 5px; /* Slightly rounded corners for sections */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
-main section h2 {
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+header h1 {
     color: var(--primary-color);
-    margin-bottom: 15px;
-    border-bottom: 2px solid var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.card {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    font-size: 1.25rem;
+    border-bottom: 1px solid #eee;
     padding-bottom: 10px;
 }
 
-/* Sobre Section Styling */
-section#sobre p {
-    margin-bottom: 15px; /* Standard spacing between paragraphs */
-    line-height: 1.7;   /* Slightly more line height for readability */
-    text-align: justify;  /* Justify text for a more formal look, common in literary contexts */
+.source-selection, .page-range {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    align-items: center;
 }
 
-/* Footer Styling */
-footer {
-    background-color: var(--secondary-color);
-    color: var(--text-color);
-    text-align: center;
-    padding: 1.5rem 0;
-    border-top: 1px solid #bbb; /* Slightly darker border for separation */
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    nav ul li {
-        display: block;
-        margin-right: 0;
-        margin-bottom: 10px;
-    }
-
-    nav ul li:last-child {
-        margin-bottom: 0;
-    }
-
-    nav a {
-        display: block; /* Make links take full width for easier tapping */
-        padding: 10px 0;
-    }
-
-    header {
-        padding: 1rem 0;
-    }
-
-    header h1 {
-        font-size: 1.8rem;
-    }
-
-    main section {
-        padding: 20px;
-    }
-
-    main section h2 {
-        font-size: 1.5rem;
-    }
-}
-
-/* Programacao Section Styling */
-section#programacao h3 {
-    color: var(--primary-color);
-    margin-top: 25px; /* More space above each day's title */
-    margin-bottom: 10px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--secondary-color); /* Subtle separator for the day */
-}
-
-section#programacao ul {
-    list-style-type: none; /* Removing default bullets, as we use strong for time */
-    padding-left: 20px; /* Indentation for the list of events */
-}
-
-section#programacao ul li {
-    margin-bottom: 10px; /* Space between programming items */
-    line-height: 1.5; /* Improve readability of event descriptions */
-}
-
-section#programacao ul li strong {
-    color: var(--text-color); /* Ensure strong tag uses the main text color */
-    margin-right: 8px; /* Space after the time/strong element */
-}
-
-/* Inscricao Section Styling */
-section#inscricao form {
-    margin-top: 20px;
-}
-
-section#inscricao form label {
-    display: block;
-    margin-bottom: 5px;
+label {
     font-weight: bold;
-    color: var(--primary-color);
+    display: block;
+    margin-bottom: 8px;
 }
 
-section#inscricao form input[type="text"],
-section#inscricao form input[type="email"] {
+input[type="text"],
+input[type="number"],
+input[type="file"] {
     width: 100%;
     padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid var(--secondary-color);
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1rem;
 }
 
-section#inscricao form input[type="text"]:focus,
-section#inscricao form input[type="email"]:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 5px rgba(44, 62, 80, 0.2);
+input[type="file"] {
+    padding: 5px;
 }
 
-section#inscricao .pix-key {
-    background-color: #e9e9e9; /* Light gray background to make it stand out */
-    border: 1px dashed var(--primary-color);
-    padding: 15px;
-    margin-top: 15px;
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-    text-align: center;
-}
-
-section#inscricao .pix-key strong {
-    color: var(--primary-color);
-    font-weight: bold;
-}
-
-section#inscricao form input[type="submit"] {
-    background-color: var(--primary-color);
-    color: #fff;
-    padding: 12px 20px;
-    border: none;
+textarea#prompt-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+    background-color: #fdfdfd;
+    color: #555;
+    resize: vertical;
+}
+
+.controls {
+    text-align: center;
+    margin: 30px 0;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
     font-size: 1.1rem;
+    border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
-section#inscricao form input[type="submit"]:hover {
-    background-color: #1a2531; /* Darker shade of primary color */
+button:hover:not(:disabled) {
+    background-color: #0056b3; /* Darker blue */
+}
+
+button:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+}
+
+#download-button {
+    background-color: var(--success-color);
+}
+
+#download-button:hover:not(:disabled) {
+    background-color: #218838; /* Darker green */
+}
+
+.results-card h2 {
+    margin-bottom: 15px;
+}
+
+#status-area {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    border-left: 5px solid var(--secondary-color);
+}
+
+#status-area p {
+    margin: 0;
+}
+
+#status-area.processing {
+    border-left-color: var(--primary-color);
+}
+
+#status-area.success {
+    border-left-color: var(--success-color);
+}
+
+#status-area.error {
+    border-left-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+.output-area {
+    background-color: #2b3035; /* Dark background for code */
+    color: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.output-area code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 10px;
+    }
+    .page-range {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
 }

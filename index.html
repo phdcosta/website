@@ -3,78 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evento Raduan Nassar</title>
+    <title>PDF Content Extractor with Llama</title>
     <link rel="stylesheet" href="style.css">
+    <!-- PDF.js library from a CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.677/pdf.min.mjs" type="module"></script>
 </head>
 <body>
-    <header>
-        <h1>Evento Raduan Nassar</h1>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#programacao">Programação</a></li>
-            <li><a href="#inscricao">Inscrição</a></li>
-        </ul>
-    </nav>
-    <main>
-        <section id="sobre">
-            <h2>Sobre o Evento</h2>
-            <p>Raduan Nassar, um dos nomes mais emblemáticos e potentes da literatura brasileira contemporânea, é celebrado neste evento que mergulha em sua obra concisa, mas de impacto duradouro. Conhecido por uma prosa singular e uma exploração visceral das tensões humanas, Nassar deixou um legado que continua a desafiar e inspirar leitores e críticos.</p>
-            <p>Este evento tem como objetivo não apenas revisitar os textos seminais de Nassar, como 'Lavoura Arcaica' e 'Um Copo de Cólera', mas também discutir sua influência, suas temáticas e o contexto de sua produção. Reuniremos especialistas, entusiastas da literatura e novos leitores para três dias de palestras, debates e leituras que prometem aprofundar a compreensão de sua contribuição literária.</p>
-            <p>Convidamos você a se juntar a nós nesta jornada pela obra de um autor que, com poucas palavras, disse tanto sobre o Brasil e a condição humana. Explore a programação, conheça os palestrantes e inscreva-se para participar deste encontro memorável.</p>
-        </section>
-        <section id="programacao">
-            <h2>Programação</h2>
+    <div class="container">
+        <header>
+            <h1>PDF Content Extractor with Llama</h1>
+            <p>Select a PDF, choose a page range, and process the content with a local Llama model.</p>
+        </header>
 
-            <h3>10 de Setembro de 2025</h3>
-            <ul>
-                <li><strong>09:00 - 10:00:</strong> Abertura do Evento - Boas-vindas e Introdução</li>
-                <li><strong>10:00 - 11:30:</strong> Palestra: "A Escrita Íntima de Raduan Nassar"</li>
-                <li><strong>11:30 - 12:00:</strong> Debate com o Palestrante</li>
-                <li><strong>12:00 - 14:00:</strong> Intervalo para Almoço</li>
-                <li><strong>14:00 - 15:30:</strong> Mesa Redonda: "Influências e Legado de Raduan Nassar na Literatura Brasileira"</li>
-                <li><strong>15:30 - 16:00:</strong> Sessão de Perguntas e Respostas</li>
-                <li><strong>16:00 - 17:00:</strong> Leitura Dramatizada de Trechos de "Lavoura Arcaica"</li>
-            </ul>
+        <main>
+            <div class="card">
+                <h2>1. Select PDF Source</h2>
+                <div class="source-selection">
+                    <input type="radio" id="source-local" name="pdf-source" value="local" checked>
+                    <label for="source-local">Local File</label>
+                    <input type="radio" id="source-remote" name="pdf-source" value="remote">
+                    <label for="source-remote">Remote URL</label>
+                </div>
+                <div id="local-file-input-container">
+                    <label for="pdf-local-input">Upload a PDF file:</label>
+                    <input type="file" id="pdf-local-input" accept=".pdf">
+                </div>
+                <div id="remote-url-input-container" style="display: none;">
+                    <label for="pdf-remote-input">Enter PDF URL:</label>
+                    <input type="text" id="pdf-remote-input" placeholder="https://example.com/document.pdf">
+                </div>
+            </div>
 
-            <h3>11 de Setembro de 2025</h3>
-            <ul>
-                <li><strong>09:30 - 11:00:</strong> Workshop: "A Arte da Prosa Curta: Inspirado em Raduan Nassar"</li>
-                <li><strong>11:00 - 11:30:</strong> Café com Autores Convidados</li>
-                <li><strong>11:30 - 13:00:</strong> Palestra: "O Espaço Agrário e o Tempo em 'Um Copo de Cólera'"</li>
-                <li><strong>13:00 - 14:30:</strong> Intervalo para Almoço</li>
-                <li><strong>14:30 - 16:00:</strong> Exibição Comentada de Adaptação Cinematográfica</li>
-                <li><strong>16:00 - 17:00:</strong> Debate sobre a Adaptação</li>
-            </ul>
+            <div class="card">
+                <h2>2. Set Processing Options</h2>
+                <div class="page-range">
+                    <div>
+                        <label for="start-page-input">Start Page:</label>
+                        <input type="number" id="start-page-input" min="1" value="1">
+                    </div>
+                    <div>
+                        <label for="end-page-input">End Page:</label>
+                        <input type="number" id="end-page-input" min="1">
+                    </div>
+                </div>
+            </div>
 
-            <h3>12 de Setembro de 2025</h3>
-            <ul>
-                <li><strong>10:00 - 11:30:</strong> Palestra de Encerramento: "Raduan Nassar e a Condição Humana"</li>
-                <li><strong>11:30 - 12:30:</strong> Homenagens e Agradecimentos</li>
-                <li><strong>12:30:</strong> Encerramento Oficial do Evento</li>
-            </ul>
-        </section>
-        <section id="inscricao">
-            <h2>Inscrição</h2>
-            <p>Para se inscrever no evento, preencha o formulário abaixo e realize o pagamento da taxa de inscrição utilizando a chave PIX fornecida. Após o pagamento, envie o comprovante para o e-mail: evento.raduan@example.com</p>
+            <div class="card">
+                <h2>3. Llama Prompt</h2>
+                <p>This prompt will be sent with the text of each page to the Llama model.</p>
+                <textarea id="prompt-input" rows="15" readonly>1. Analise o texto fornecido pelo usuário e identifique todos os elementos notáveis relevantes para compreensão e aprofundamento do tema. Considere:
+   - Personalidades históricas ou contemporâneas
+   - Lugares geográficos, instituições ou espaços simbólicos
+   - Conceitos teóricos, filosóficos ou técnicos
+   - Correntes estéticas, movimentos artísticos ou escolas de pensamento
+   - Formas de arte, técnicas ou manifestações culturais
+   - Eventos históricos, fenômenos sociais ou descobertas científicas
+   - Quaisquer outros elementos fundamentais para contextualização
 
-            <form id="registrationForm" action="#" method="POST">
-                <label for="nomeCompleto">Nome Completo:</label>
-                <input type="text" id="nomeCompleto" name="nomeCompleto" required>
+2. Para cada elemento identificado, gere uma entrada JSON com:
+   - `"pagina"`: Número da página do arquivo fonte
+   - `"elemento"`: Nome preciso do elemento notável (em português)
+   - `"classe"`: Classe do elemento indicando a qual categoria pertence
+   - `"fragmento"`: Fragmento do texto original do qual foi extraído o elemento notável, deve ser cópia precisa da fonte original
+   - `"resumo"`: Explicação concisa (1-2 frases) sobre sua relevância no contexto do texto
+   - `"prompt para aprofundamento"`: Instrução clara para pesquisa detalhada contendo:
+        * Solicitação de características essenciais
+        * Menção a pesquisadores/autores de referência
+        * Contextos geográficos/temporais relevantes
+        * Relações com outros conceitos
 
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+3. Formato de saída EXCLUSIVO:
+```json
+[
+  {
+    "pagina": "Número da página",
+    "elemento": "Nome do Elemento",
+    "classe": "Classe do Elemento",
+    "fragmento": "Cópia do Fragmento do texto Original",
+    "resumo": "Resumo contextualizado",
+    "prompt para aprofundamento": "Faça uma pesquisa detalhada sobre [Nome do Elemento], abordando: 1) Principais características e evolução histórica 2) Pesquisadores mais relevantes e suas contribuições 3) Lugares/instituições emblemáticas associadas 4) Relação com conceitos correlatos [mencionar 1-2 específicos do texto]"
+  }
+]
+```
+Regras essenciais:
+Máximo de 25 elementos prioritários (selecionar por relevância)
+Nomes de elementos em português mesmo quando originários de outros idiomas
+Evitar elementos genéricos (priorizar específicos e impactantes)
+Prompts de aprofundamento devem ser autoexplicativos e direcionados</textarea>
+            </div>
 
-                <p class="pix-key">Chave PIX para pagamento: <strong>00.123.456/0001-78</strong></p>
+            <div class="controls">
+                <button id="process-button">Process PDF</button>
+            </div>
 
-                <input type="submit" value="Confirmar Inscrição">
-            </form>
-        </section>
-    </main>
-    <footer>
-        <p>© 2024 Evento Raduan Nassar. Todos os direitos reservados.</p>
-    </footer>
-    <script src="script.js" defer></script>
+            <div class="card results-card">
+                <h2>Results</h2>
+                <div id="status-area">
+                    <p>Status: Waiting for instructions...</p>
+                </div>
+                <div class="output-area">
+                    <pre><code id="json-output"></code></pre>
+                </div>
+                <button id="download-button" disabled>Download JSON</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js" type="module"></script>
 </body>
 </html>
